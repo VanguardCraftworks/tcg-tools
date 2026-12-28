@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@600;700&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Oswald:wght@500;700&display=swap">
-<link rel="stylesheet" href="site.css?v=843f7708">
+<link rel="stylesheet" href="site.css?v=be2551e4">
 </head>
 <body>
 <nav class="top" aria-label="Site"><a href="https://vanguardcraftworks.com/">Vanguard Craftworks</a></nav>
 <main>
-<img class="crest" src="assets/shield.svg" alt="">
+<div class="crest" aria-hidden="true"><i></i></div>
 <h1>TCG <em>Dividers</em></h1>
 <p class="lead">Free printable set dividers for your card boxes. Pick a card, any card.</p>
 <ul class="hand">
@@ -35,6 +35,13 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
 if(matchMedia('(hover:none)').matches&&'IntersectionObserver' in window){
   const o=new IntersectionObserver(s=>s.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);setTimeout(()=>e.target.classList.add('shown'),700)}}),{threshold:.75});
   document.querySelectorAll('.hand a').forEach(a=>o.observe(a))}
+</script>
+<script>
+// The logo's shine: the cursor moves it sideways, scrolling rolls it up and down. On touch screens scrolling does it all, plus a bright glint.
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const s=document.querySelector('.crest').style,touch=matchMedia('(hover:none)').matches,set=(k,v)=>s.setProperty(k,v.toFixed(1)+'%');
+if(!touch)addEventListener('pointermove',e=>{if(e.pointerType!=='touch')set('--sheen',50+(e.clientX/innerWidth-.5)*30)},{passive:true});
+let f=0;const roll=()=>{f=0;const y=scrollY;if(touch){set('--sheen',50+20*Math.sin(y/200));set('--sheen-y',50+30*Math.sin(y/110));set('--glint',30+40*Math.sin(y/130))}else set('--sheen-y',50+45*Math.sin(y/300))};
+addEventListener('scroll',()=>{f||(f=requestAnimationFrame(roll))},{passive:true});roll()})();
 </script>
 </body>
 </html>

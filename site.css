@@ -10,7 +10,14 @@ a{color:inherit}
 .top a+a{color:var(--cream-dim);font-size:13px}
 .top a:hover{color:var(--gold-light)}
 main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:4px 24px 48px;text-align:center}
-.crest{height:86px;display:block;margin:0 auto 10px}
+/* Gold leaf logo, same recipe as the Boston Binding site: metal gradient, fine grain, soft mottling, and a shine moved by --sheen (cursor) and --sheen-y (scroll), set in index.html */
+.crest{--foil:linear-gradient(128deg, #8b641f 0%, #c99a3a 12%, #fff0b8 24%, #d6a43c 36%, #966e26 48%, #dcb95c 62%, #fff6cc 74%, #ac822b 88%, #8b641f 100%);
+--fine:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22150%22%20height%3D%22150%22%3E%3Cfilter%20id%3D%22f%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%222%22%20seed%3D%227%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%221.9%200%200%200%20-.45%201.9%200%200%200%20-.45%201.9%200%200%200%20-.45%200%200%200%200%200.150%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23f%29%22%2F%3E%3C%2Fsvg%3E");
+--mottle:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22420%22%20height%3D%22420%22%3E%3Cfilter%20id%3D%22f%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.035%20.05%22%20numOctaves%3D%223%22%20seed%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%221.6%200%200%200%20-.3%201.6%200%200%200%20-.3%201.6%200%200%200%20-.3%200%200%200%200%200.150%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23f%29%22%2F%3E%3C%2Fsvg%3E");
+width:145px;aspect-ratio:580/601;margin:0 auto 12px;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.75)) drop-shadow(0 1px 0 rgba(255,205,150,.22)) drop-shadow(0 0 18px rgba(201,154,58,.2))}
+.crest i{display:block;height:100%;-webkit-mask:url(assets/logo.webp) center/contain no-repeat;mask:url(assets/logo.webp) center/contain no-repeat;
+background-image:var(--fine),var(--mottle),var(--foil);background-size:150px 150px,420px 420px,320% 280%;background-position:0 0,0 0,var(--sheen,50%) var(--sheen-y,50%);background-blend-mode:overlay,soft-light,normal}
+@media (hover:none) and (prefers-reduced-motion:no-preference){.crest i{background-image:linear-gradient(105deg,transparent 44%,rgba(255,247,214,.6) 50%,transparent 56%),var(--fine),var(--mottle),var(--foil);background-size:300% 100%,150px 150px,420px 420px,320% 280%;background-position:var(--glint,50%) 0,0 0,0 0,var(--sheen,50%) var(--sheen-y,50%);background-blend-mode:normal,overlay,soft-light,normal}}
 h1{font:700 clamp(38px,6vw,68px)/1.08 Cinzel,serif;color:var(--cream);letter-spacing:.03em}
 h1 em{font-style:normal;color:var(--gold)}
 .lead{font-style:italic;font-size:21px;margin-top:10px}
@@ -90,7 +97,7 @@ a:hover .card::after,a:focus-visible .card::after{opacity:.45}
 .btn:hover{background:rgba(201,168,76,.14)}
 .btn.main{background:linear-gradient(#dcbc62,#b8953a);color:#1a1008}.btn.main:hover{background:linear-gradient(#ecd080,#c9a84c)}
 footer{text-align:center;padding:0 24px 28px;font-size:15px;color:#b9a88a}
-@media(max-width:820px){.top{padding:16px 18px;font-size:12px}.top a+a{font-size:12px}.crest{height:70px}main{padding:0 18px 36px}
+@media(max-width:820px){.top{padding:16px 18px;font-size:12px}.top a+a{font-size:12px}.crest{width:116px}main{padding:0 18px 36px}
 .hand{flex-direction:column;align-items:center;gap:40px;margin-top:32px}.hand>li,.hand>li:nth-child(n){width:min(300px,82vw);transform:none;--level:0deg}
 .soon{grid-template-columns:minmax(0,1fr);gap:32px;text-align:center;padding-top:10px}.soon .card{max-width:280px;margin:0 auto}.soon .rule{margin:18px auto}.btns{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.hand>li,.tilt,.flip,.card::after{transition:none}}
