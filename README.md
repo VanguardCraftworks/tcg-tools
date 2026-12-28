@@ -22,3 +22,5 @@ Pick the sets you need and download one letter-size PDF with only those dividers
 3. Point the game's tile on the home page to `dividers/?game=<id>`, and turn its coming soon page into a redirect.
 
 Unofficial fan project. Game names, logos and symbols belong to their owners. No affiliation or endorsement is implied. PDFs are made with [pdf-lib](https://pdf-lib.js.org) (MIT).
+
+After changing `site.css`, change the `?v=` on its link in the three pages that use it, so browsers fetch the new copy.
