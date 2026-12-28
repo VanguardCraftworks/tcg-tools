@@ -1,3 +1,4 @@
 [
- {"id": "pokemon", "name": "Pokémon", "file": "Pokemon", "owner": "Nintendo or The Pokémon Company", "data": "TCGdex"}
+ {"id": "pokemon", "name": "Pokémon", "file": "Pokemon", "owner": "Nintendo or The Pokémon Company", "data": "TCGdex"},
+ {"id": "onepiece", "name": "One Piece", "file": "One Piece", "owner": "Bandai", "data": "Bandai's official card list and OPTCG API"}
 ]

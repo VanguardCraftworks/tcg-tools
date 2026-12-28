@@ -1,0 +1,584 @@
+[
+ {
+  "id": "op01",
+  "name": "Romance Dawn",
+  "code": "OP01",
+  "series": "Main sets",
+  "year": "2022",
+  "total": 154
+ },
+ {
+  "id": "op02",
+  "name": "Paramount War",
+  "code": "OP02",
+  "series": "Main sets",
+  "year": "2023",
+  "total": 154
+ },
+ {
+  "id": "op03",
+  "name": "Pillars of Strength",
+  "code": "OP03",
+  "series": "Main sets",
+  "year": "2023",
+  "total": 154
+ },
+ {
+  "id": "op04",
+  "name": "Kingdoms of Intrigue",
+  "code": "OP04",
+  "series": "Main sets",
+  "year": "2023",
+  "total": 149
+ },
+ {
+  "id": "op05",
+  "name": "Awakening of the New Era",
+  "code": "OP05",
+  "series": "Main sets",
+  "year": "2023",
+  "total": 154
+ },
+ {
+  "id": "op06",
+  "name": "Wings of the Captain",
+  "code": "OP06",
+  "series": "Main sets",
+  "year": "2024",
+  "total": 151
+ },
+ {
+  "id": "eb01",
+  "name": "Memorial Collection",
+  "code": "EB01",
+  "series": "Extra boosters",
+  "year": "2024",
+  "total": 80
+ },
+ {
+  "id": "op07",
+  "name": "500 Years in the Future",
+  "code": "OP07",
+  "series": "Main sets",
+  "year": "2024",
+  "total": 151
+ },
+ {
+  "id": "op08",
+  "name": "Two Legends",
+  "code": "OP08",
+  "series": "Main sets",
+  "year": "2024",
+  "total": 151
+ },
+ {
+  "id": "prb01",
+  "name": "The Best",
+  "code": "PRB01",
+  "series": "The Best",
+  "year": "2024",
+  "total": 319
+ },
+ {
+  "id": "op09",
+  "name": "Emperors in the New World",
+  "code": "OP09",
+  "series": "Main sets",
+  "year": "2024",
+  "total": 159
+ },
+ {
+  "id": "op10",
+  "name": "Royal Blood",
+  "code": "OP10",
+  "series": "Main sets",
+  "year": "2025",
+  "total": 151
+ },
+ {
+  "id": "eb02",
+  "name": "Anime 25th Collection",
+  "code": "EB02",
+  "series": "Extra boosters",
+  "year": "2025",
+  "total": 105
+ },
+ {
+  "id": "op11",
+  "name": "A Fist of Divine Speed",
+  "code": "OP11",
+  "series": "Main sets",
+  "year": "2025",
+  "total": 156
+ },
+ {
+  "id": "op12",
+  "name": "Legacy of the Master",
+  "code": "OP12",
+  "series": "Main sets",
+  "year": "2025",
+  "total": 155
+ },
+ {
+  "id": "prb02",
+  "name": "The Best Vol. 2",
+  "code": "PRB02",
+  "series": "The Best",
+  "year": "2025",
+  "total": 316
+ },
+ {
+  "id": "op13",
+  "name": "Carrying On His Will",
+  "code": "OP13",
+  "series": "Main sets",
+  "year": "2025",
+  "total": 175
+ },
+ {
+  "id": "op14",
+  "name": "The Azure Sea's Seven",
+  "code": "OP14",
+  "series": "Main sets",
+  "year": "2026",
+  "total": 199
+ },
+ {
+  "id": "eb03",
+  "name": "Heroines Edition",
+  "code": "EB03",
+  "series": "Extra boosters",
+  "year": "2026",
+  "total": 90
+ },
+ {
+  "id": "op15",
+  "name": "Adventure on Kami's Island",
+  "code": "OP15",
+  "series": "Main sets",
+  "year": "2026",
+  "total": 196
+ },
+ {
+  "id": "op16",
+  "name": "The Time of Battle",
+  "code": "OP16",
+  "series": "Main sets",
+  "year": "2026",
+  "total": 155
+ },
+ {
+  "id": "op17",
+  "name": "The World's Strongest Warriors",
+  "code": "OP17",
+  "series": "Main sets",
+  "year": "2026",
+  "total": 169
+ },
+ {
+  "id": "eb05",
+  "name": "Heroines Edition Vol. 2",
+  "code": "EB05",
+  "series": "Extra boosters",
+  "year": "2026",
+  "total": 96
+ },
+ {
+  "id": "op18",
+  "name": "The Dominance of God",
+  "code": "OP18",
+  "series": "Main sets",
+  "year": "2026",
+  "total": 159
+ },
+ {
+  "id": "st",
+  "name": "Any starter deck",
+  "code": "ST",
+  "series": "Starter decks",
+  "year": "",
+  "total": 0,
+  "group": "Starter Decks",
+  "note": "Lists all 38, with a box to write in"
+ },
+ {
+  "id": "st01",
+  "name": "Straw Hat Crew",
+  "code": "ST01",
+  "series": "Starter decks",
+  "year": "2022",
+  "total": 17,
+  "group": "Starter Decks",
+  "note": "Red"
+ },
+ {
+  "id": "st02",
+  "name": "Worst Generation",
+  "code": "ST02",
+  "series": "Starter decks",
+  "year": "2022",
+  "total": 17,
+  "group": "Starter Decks",
+  "note": "Green"
+ },
+ {
+  "id": "st03",
+  "name": "Seven Warlords of the Sea",
+  "code": "ST03",
+  "series": "Starter decks",
+  "year": "2022",
+  "total": 17,
+  "group": "Starter Decks",
+  "note": "Blue"
+ },
+ {
+  "id": "st04",
+  "name": "Animal Kingdom Pirates",
+  "code": "ST04",
+  "series": "Starter decks",
+  "year": "2022",
+  "total": 17,
+  "group": "Starter Decks",
+  "note": "Purple"
+ },
+ {
+  "id": "st05",
+  "name": "One Piece Film Edition",
+  "code": "ST05",
+  "series": "Starter decks",
+  "year": "2023",
+  "total": 17,
+  "group": "Starter Decks",
+  "note": "Purple"
+ },
+ {
+  "id": "st06",
+  "name": "Absolute Justice",
+  "code": "ST06",
+  "series": "Starter decks",
+  "year": "2023",
+  "total": 17,
+  "group": "Starter Decks",
+  "note": "Black"
+ },
+ {
+  "id": "st07",
+  "name": "Big Mom Pirates",
+  "code": "ST07",
+  "series": "Starter decks",
+  "year": "2023",
+  "total": 17,
+  "group": "Starter Decks",
+  "note": "Yellow"
+ },
+ {
+  "id": "st08",
+  "name": "Luffy",
+  "code": "ST08",
+  "series": "Starter decks",
+  "year": "2023",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Black"
+ },
+ {
+  "id": "st09",
+  "name": "Yamato",
+  "code": "ST09",
+  "series": "Starter decks",
+  "year": "2023",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Yellow"
+ },
+ {
+  "id": "st10",
+  "name": "Three Captains",
+  "code": "ST10",
+  "series": "Starter decks",
+  "year": "2023",
+  "total": 19,
+  "group": "Starter Decks",
+  "note": "Red and Purple"
+ },
+ {
+  "id": "st11",
+  "name": "Uta",
+  "code": "ST11",
+  "series": "Starter decks",
+  "year": "2024",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Green"
+ },
+ {
+  "id": "st12",
+  "name": "Zoro & Sanji",
+  "code": "ST12",
+  "series": "Starter decks",
+  "year": "2024",
+  "total": 17,
+  "group": "Starter Decks",
+  "note": "Green and Blue"
+ },
+ {
+  "id": "st13",
+  "name": "Three Brothers",
+  "code": "ST13",
+  "series": "Starter decks",
+  "year": "2024",
+  "total": 35,
+  "group": "Starter Decks",
+  "note": "Yellow"
+ },
+ {
+  "id": "st14",
+  "name": "3D2Y",
+  "code": "ST14",
+  "series": "Starter decks",
+  "year": "2024",
+  "total": 17,
+  "group": "Starter Decks",
+  "note": "Black"
+ },
+ {
+  "id": "st15",
+  "name": "Edward Newgate",
+  "code": "ST15",
+  "series": "Starter decks",
+  "year": "2024",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Red"
+ },
+ {
+  "id": "st16",
+  "name": "Uta",
+  "code": "ST16",
+  "series": "Starter decks",
+  "year": "2024",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Green"
+ },
+ {
+  "id": "st17",
+  "name": "Donquixote Doflamingo",
+  "code": "ST17",
+  "series": "Starter decks",
+  "year": "2024",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Blue"
+ },
+ {
+  "id": "st18",
+  "name": "Luffy",
+  "code": "ST18",
+  "series": "Starter decks",
+  "year": "2024",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Purple"
+ },
+ {
+  "id": "st19",
+  "name": "Smoker",
+  "code": "ST19",
+  "series": "Starter decks",
+  "year": "2024",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Black"
+ },
+ {
+  "id": "st20",
+  "name": "Charlotte Katakuri",
+  "code": "ST20",
+  "series": "Starter decks",
+  "year": "2024",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Yellow"
+ },
+ {
+  "id": "st21",
+  "name": "Gear 5",
+  "code": "ST21",
+  "series": "Starter decks",
+  "year": "2025",
+  "total": 32,
+  "group": "Starter Decks",
+  "note": "Red"
+ },
+ {
+  "id": "st22",
+  "name": "Ace & Newgate",
+  "code": "ST22",
+  "series": "Starter decks",
+  "year": "2025",
+  "total": 31,
+  "group": "Starter Decks",
+  "note": "Blue"
+ },
+ {
+  "id": "st23",
+  "name": "Shanks",
+  "code": "ST23",
+  "series": "Starter decks",
+  "year": "2025",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Red"
+ },
+ {
+  "id": "st24",
+  "name": "Jewelry Bonney",
+  "code": "ST24",
+  "series": "Starter decks",
+  "year": "2025",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Green"
+ },
+ {
+  "id": "st25",
+  "name": "Buggy",
+  "code": "ST25",
+  "series": "Starter decks",
+  "year": "2025",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Blue"
+ },
+ {
+  "id": "st26",
+  "name": "Luffy",
+  "code": "ST26",
+  "series": "Starter decks",
+  "year": "2025",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Purple"
+ },
+ {
+  "id": "st27",
+  "name": "Marshall D. Teach",
+  "code": "ST27",
+  "series": "Starter decks",
+  "year": "2025",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Black"
+ },
+ {
+  "id": "st28",
+  "name": "Yamato",
+  "code": "ST28",
+  "series": "Starter decks",
+  "year": "2025",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Yellow"
+ },
+ {
+  "id": "st29",
+  "name": "Egghead",
+  "code": "ST29",
+  "series": "Starter decks",
+  "year": "2026",
+  "total": 31,
+  "group": "Starter Decks",
+  "note": "Yellow"
+ },
+ {
+  "id": "st30",
+  "name": "Luffy & Ace",
+  "code": "ST30",
+  "series": "Starter decks",
+  "year": "2026",
+  "total": 34,
+  "group": "Starter Decks",
+  "note": "Red and Green"
+ },
+ {
+  "id": "st31",
+  "name": "Luffy",
+  "code": "ST31",
+  "series": "Starter decks",
+  "year": "2026",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Red"
+ },
+ {
+  "id": "st32",
+  "name": "Roronoa Zoro",
+  "code": "ST32",
+  "series": "Starter decks",
+  "year": "2026",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Green"
+ },
+ {
+  "id": "st33",
+  "name": "Kuzan",
+  "code": "ST33",
+  "series": "Starter decks",
+  "year": "2026",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Blue"
+ },
+ {
+  "id": "st34",
+  "name": "Charlotte Katakuri",
+  "code": "ST34",
+  "series": "Starter decks",
+  "year": "2026",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Purple"
+ },
+ {
+  "id": "st35",
+  "name": "Sabo",
+  "code": "ST35",
+  "series": "Starter decks",
+  "year": "2026",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Red and Black"
+ },
+ {
+  "id": "st36",
+  "name": "Captain Kid",
+  "code": "ST36",
+  "series": "Starter decks",
+  "year": "2026",
+  "total": 15,
+  "group": "Starter Decks",
+  "note": "Yellow"
+ },
+ {
+  "id": "st37",
+  "name": "The Desert Princess and the Pirates",
+  "code": "ST37",
+  "series": "Starter decks",
+  "year": "2026",
+  "total": 34,
+  "group": "Starter Decks",
+  "note": "Red and Blue"
+ },
+ {
+  "id": "st38",
+  "name": "Baroque Works",
+  "code": "ST38",
+  "series": "Starter decks",
+  "year": "2026",
+  "total": 34,
+  "group": "Starter Decks",
+  "note": "Blue and Black"
+ }
+]

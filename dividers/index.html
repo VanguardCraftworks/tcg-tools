@@ -54,6 +54,19 @@ legend{font-size:17px;font-weight:700;margin-bottom:8px}
 .qty button{width:34px;height:34px;border:1px solid var(--line);border-radius:7px;background:var(--card);font-size:18px;line-height:1}
 .qty button:hover{border-color:var(--ink)}
 .qty output{min-width:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+dialog{width:min(860px,calc(100vw - 24px));max-height:min(760px,calc(100dvh - 24px));margin:auto;border:0;border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 18px 60px rgba(23,19,31,.5)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(26,16,8,.62)}
+.dhead{padding:18px 20px 12px;border-bottom:1px solid var(--line);background:var(--card);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.dhead div{flex:1 1 100%}.dhead p{color:var(--soft);font-size:15px}
+#dq{flex:1 1 180px;min-width:0;height:42px;border:1px solid #a7a2b3;border-radius:8px;padding:0 12px;background:var(--card)}
+#dlist{list-style:none;overflow:auto;padding:16px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));grid-auto-rows:max-content;gap:12px;flex:1;min-height:0}
+#dlist button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;height:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
+#dlist button:hover{border-color:#8d8799}#dlist button[aria-pressed=true]{border-color:var(--pick)}
+#dlist button[aria-pressed=true]::after{content:"\2713";position:absolute;right:8px;bottom:8px;width:24px;height:24px;border-radius:50%;background:var(--pick);color:#fff;font-weight:700;font-size:15px;line-height:24px;text-align:center}
+.dfoot{padding:12px 20px;border-top:1px solid var(--line);background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dfoot button{height:46px;padding:0 26px;border:0;border-radius:9px;background:var(--go);color:#f0d58c;font-weight:700}
+@media(max-width:480px){#dlist{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}.dhead{padding:14px 12px 10px}.dfoot{padding:10px 12px}}
 #none{padding:32px 0;color:var(--soft)}
 aside{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 32px)}
 #sum{color:var(--soft);font-size:15px}
@@ -108,6 +121,7 @@ header .back:hover{text-decoration:underline;text-underline-offset:4px}
 </aside>
 </main>
 <button id="jump" type="button"></button>
+<dialog id="dlg" aria-labelledby="dh"><div class="dhead"><div><h2 id="dh"></h2><p>Pick a deck and its name fills in on the divider for you.</p></div><input id="dq" type="search" placeholder="Search by name, code or color" aria-label="Search starter decks"><button class="plain" id="dall" type="button"></button></div><ul id="dlist"></ul><p id="dnone" style="padding:0 20px 24px;color:var(--soft)" hidden>No decks match that search.</p><div class="dfoot"><span id="dsum" aria-live="polite"></span><button type="button" id="dok">Done</button></div></dialog>
 <footer id="foot"></footer>
 <script>
 let GAMES=[],GAME,SETS=[];
@@ -119,10 +133,14 @@ let way='up',series='All',n={};
 const save=()=>{try{localStorage.setItem('dividers-'+GAME.id,JSON.stringify({way,n}))}catch(e){}};
 const picked=()=>SETS.flatMap((s,i)=>Array(n[s.id]||0).fill(i));
 const pl=(c,w)=>c+' '+w+(c===1?'':'s');
-const shown=()=>{const q=$('q').value.trim().toLowerCase();return SETS.filter(s=>(series==='All'||s.series===series)&&(s.name+' '+s.code).toLowerCase().includes(q))};
+const hit=(s,q)=>(s.name+' '+s.code+' '+(s.group?s.group+' '+s.note:'')).toLowerCase().includes(q.trim().toLowerCase());
+const shown=()=>SETS.filter(s=>(series==='All'||s.series===series)&&hit(s,$('q').value));
+const solo=()=>shown().filter(s=>!s.group);
 function el(t,a={},...k){const e=document.createElement(t);for(const x in a)x in e&&x!=='style'?e[x]=a[x]:e.setAttribute(x,a[x]);e.append(...k);return e}
-let items={};
-function build(){items={};$('grid').replaceChildren();SETS.forEach((s,i)=>{
+let items={},groups={};
+function build(){items={};groups={};$('grid').replaceChildren();SETS.forEach((s,i)=>{
+  if(s.group){if(!groups[s.group]){const m=SETS.filter(x=>x.group===s.group),pic=el('img',{alt:'',loading:'lazy'}),mt=el('span',{className:'mt'}),pick=el('button',{type:'button',className:'pick','aria-haspopup':'dialog'},el('span',{className:'tab'},pic),el('span',{className:'nm'},s.group),mt),li=el('li',{},pick);
+    pick.onclick=()=>choose(s.group);groups[s.group]={m,li,pic,mt};$('grid').append(li)}return}
   const pic=el('img',{alt:'',loading:'lazy'}),pick=el('button',{type:'button',className:'pick'},el('span',{className:'tab'},pic),el('span',{className:'nm'},s.name),el('span',{className:'mt'},`${s.code} · ${s.year} · ${s.total} cards`));
   const out=el('output',{}),less=el('button',{type:'button','aria-label':'One fewer '+s.name},'−'),more=el('button',{type:'button','aria-label':'One more '+s.name},'+');
   const qty=el('div',{className:'qty'},el('span',{},'Copies'),el('div',{},less,out,more)),li=el('li',{},pick,qty);
@@ -130,10 +148,11 @@ function build(){items={};$('grid').replaceChildren();SETS.forEach((s,i)=>{
   items[s.id]={li,pic,pick,qty,out};$('grid').append(li)});
   $('chips').replaceChildren();['All',...new Set(SETS.map(s=>s.series))].forEach(x=>{const b=el('button',{type:'button'},x);b.onclick=()=>{series=x;filter()};$('chips').append(b)})}
 function set(id,c){if(c>0)n[id]=c;else delete n[id];draw()}
-function filter(){const v=new Set(shown().map(s=>s.id));for(const s of SETS)items[s.id].li.hidden=!v.has(s.id);for(const b of $('chips').children)b.setAttribute('aria-pressed',b.textContent===series);$('none').hidden=v.size>0;$('all').disabled=!shown().some(s=>!n[s.id])}
+function filter(){const v=new Set(shown().map(s=>s.id));for(const s of SETS)if(items[s.id])items[s.id].li.hidden=!v.has(s.id);for(const k in groups)groups[k].li.hidden=!groups[k].m.some(s=>v.has(s.id));for(const b of $('chips').children)b.setAttribute('aria-pressed',b.textContent===series);$('none').hidden=v.size>0;$('all').disabled=!solo().some(s=>!n[s.id])}
 function draw(){
   save();const g=L[way],p=picked(),pages=Math.ceil(p.length/PER),left=pages*PER-p.length;
-  for(const s of SETS){const t=items[s.id],on=!!n[s.id];t.li.classList.toggle('on',on);t.pick.setAttribute('aria-pressed',on);t.qty.hidden=!on;t.out.textContent=n[s.id]||'';const u=img(s,way);if(t.pic.getAttribute('src')!==u)t.pic.src=u;t.pic.parentNode.style.aspectRatio=g.w+'/.75'}
+  for(const k in groups){const t=groups[k],c=t.m.reduce((a,s)=>a+(n[s.id]||0),0),u=img(t.m[0],way);t.li.classList.toggle('on',c>0);t.mt.textContent=c?`${c} picked · Change`:`Choose from ${t.m.length-1} decks`;if(t.pic.getAttribute('src')!==u)t.pic.src=u;t.pic.parentNode.style.aspectRatio=g.w+'/.75'}
+  for(const s of SETS){const t=items[s.id];if(!t)continue;const on=!!n[s.id];t.li.classList.toggle('on',on);t.pick.setAttribute('aria-pressed',on);t.qty.hidden=!on;t.out.textContent=n[s.id]||'';const u=img(s,way);if(t.pic.getAttribute('src')!==u)t.pic.src=u;t.pic.parentNode.style.aspectRatio=g.w+'/.75'}
   $('sum').textContent=p.length?`${pl(p.length,'divider')} on ${pl(pages,'sheet')}`+(left?`, room for ${left} more`:''):'Nothing picked yet';
   const box=$('sheets'),keep=box.scrollTop,frag=[];
   for(let k=0;k<Math.max(1,pages);k++){const sh=el('div',{className:'sheet'});
@@ -144,6 +163,16 @@ function draw(){
   box.replaceChildren(...frag);box.scrollTop=keep;
   $('go').disabled=$('clear').disabled=!p.length;$('jump').textContent=p.length?`Review ${pl(p.length,'divider')} and download`:'Nothing picked yet';$('jump').disabled=!p.length;
   document.querySelector(`input[name=way][value=${way}]`).checked=true;$('msg').textContent='';filter()}
+let open_=null;
+function choose(k){open_=k;$('dh').textContent='Which '+k.toLowerCase()+'?';const q=$('q').value.trim();$('dq').value=q&&!k.toLowerCase().includes(q.toLowerCase())?q:'';
+  $('dlist').replaceChildren(...groups[k].m.map(s=>{const pic=el('img',{alt:'',loading:'lazy',src:img(s,way)}),b=el('button',{type:'button'},el('span',{className:'tab',style:`aspect-ratio:${L[way].w}/.75`},pic),el('span',{className:'nm'},s.name),el('span',{className:'mt'},s.year?`${s.code} · ${s.note} · ${s.year}`:s.note));
+    b.onclick=()=>{set(s.id,n[s.id]?0:1);deckDraw()};const li=el('li',{},b);li.set=s;return li}));
+  deckDraw();$('dlg').showModal();$('dlist').scrollTop=0}
+function deckDraw(){const m=groups[open_].m;let v=0,c=0;for(const li of $('dlist').children){const s=li.set;li.hidden=!hit(s,$('dq').value);v+=!li.hidden;c+=n[s.id]||0;li.firstChild.setAttribute('aria-pressed',!!n[s.id])}
+  const full=m.slice(1).every(s=>n[s.id]);$('dall').textContent=full?'Remove all':`Add all ${m.length-1}`;$('dall').full=full;$('dnone').hidden=v>0;$('dsum').textContent=c?pl(c,'divider')+' picked':'Nothing picked yet'}
+$('dq').oninput=deckDraw;$('dok').onclick=()=>$('dlg').close();
+$('dall').onclick=()=>{const f=$('dall').full;for(const s of groups[open_].m.slice(1))if(f)delete n[s.id];else n[s.id]=n[s.id]||1;draw();deckDraw()};
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 let lib;
 const pdfLib=()=>lib=lib||new Promise((ok,no)=>{const s=el('script',{src:'lib/pdf-lib.min.js'});s.onload=ok;s.onerror=()=>{lib=null;s.remove();no(Error('pdf-lib did not load'))};document.head.append(s)});
 const get=async(u,as)=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);return r[as]()};
@@ -167,7 +196,7 @@ $('go').onclick=async()=>{const b=$('go'),m=$('msg');b.disabled=true;b.textConte
   catch(e){console.error(e);m.className='bad';m.textContent="The PDF couldn't be made. Check your connection and try again. Your picks are saved."}
   b.textContent='Download PDF';b.disabled=!picked().length};
 $('q').oninput=filter;
-$('all').onclick=()=>{for(const s of shown())n[s.id]=n[s.id]||1;draw()};
+$('all').onclick=()=>{for(const s of solo())n[s.id]=n[s.id]||1;draw()};
 $('clear').onclick=()=>{n={};draw();$('q').focus({preventScroll:true})};
 $('jump').onclick=()=>$('side').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 document.querySelectorAll('input[name=way]').forEach(r=>r.onchange=()=>{way=r.value;draw()});
