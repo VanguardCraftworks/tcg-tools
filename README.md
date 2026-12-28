@@ -22,6 +22,12 @@ Pick the sets you need and download one letter-size PDF with only those dividers
 2. Add a line to `dividers/games.json`. The game picker appears once there are two games.
 3. Point the game's tile on the home page to `dividers/?game=<id>`, and turn its coming soon page into a redirect.
 
+### Monthly chase card update
+
+On the 1st of each month `.github/workflows/chase.yml` runs `tools/chase/update.py`. It looks up card prices (tcgcsv.com, a daily copy of TCGplayer's prices), rebuilds only the dividers whose top 3 changed, checks them, and publishes. If a check fails, nothing is published and GitHub emails the owner. To run it by hand: Actions tab, "Chase cards", Run workflow. The price rules are described in `lookup()`.
+
+After adding a set or changing a design, run `chase_template.py` in the divider source folder (it remakes `tools/chase/*.json` and `img/`; new sets also need a line in `price_groups.json`), then `python tools/chase/update.py --all dividers/games` so the site keeps the latest chase cards.
+
 Unofficial fan project. Game names, logos and symbols belong to their owners. No affiliation or endorsement is implied. PDFs are made with [pdf-lib](https://pdf-lib.js.org) (MIT).
 
 After changing `site.css`, change the `?v=` on its link in the two pages that use it, so browsers fetch the new copy.
