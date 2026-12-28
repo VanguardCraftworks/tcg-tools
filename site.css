@@ -31,12 +31,12 @@ h1 em{font-style:normal;color:var(--gold)}
 /* a (hover target, never moves) > .tilt (leans to the pointer) > .flip (spins) > .back + .card */
 .hand a,.soon [aria-hidden]{perspective:1300px}
 .tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .15s}
-.flip{position:relative;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.3,.05,.2,1)}
+.flip{position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.4,.1,.2,1)}
 .flip>*{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flip>.card{transform:rotateY(180deg)}
 .back{position:absolute;inset:0;border-radius:4.6%/3.3%;overflow:hidden;box-shadow:0 18px 38px rgba(0,0,0,.6),0 2px 5px rgba(0,0,0,.5)}
 .back svg,.back img{display:block;width:100%;height:100%}
-a:hover .flip,a:focus-visible .flip,.shown .flip{transform:translateY(-14px) rotate(var(--level,0deg)) rotateY(540deg)}
+a:hover .flip,a:focus-visible .flip,.shown .flip{transform:translateY(-14px) rotate(var(--level,0deg)) rotateY(180deg)}
 .hand>li:nth-child(1){--level:5deg}.hand>li:nth-child(3){--level:-5deg}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:color-dodge;background:linear-gradient(115deg,transparent 22%,rgba(255,110,150,.5) 36%,rgba(255,230,120,.5) 44%,rgba(110,255,190,.5) 52%,rgba(110,170,255,.5) 60%,transparent 74%) var(--px,50%) var(--py,50%)/260% 260%}
 a:hover .card::after,a:focus-visible .card::after{opacity:.45}
