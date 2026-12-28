@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set Divider Builder</title>
+<meta name="description" content="Free printable dividers for trading card sets. Pick the sets you need and download one PDF.">
+<style>
+:root{--ink:#17131f;--soft:#5d5868;--line:#d9d6e0;--bg:#f3f2f6;--card:#fff;--go:#0b7d57;--go2:#096747;--pick:#0f9b6c;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #3f6fd8;outline-offset:2px}
+header{background:var(--card);border-bottom:8px solid var(--ink);padding:20px 24px 18px}
+header>div,main{max-width:1320px;margin:0 auto}
+h1{font-size:26px;line-height:1.2;font-weight:800}
+header p{color:var(--soft);margin-top:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;padding:24px;align-items:start}
+h2{font-size:17px;font-weight:700}
+fieldset{border:0;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+legend{font-size:17px;font-weight:700;margin-bottom:8px}
+.way{flex:1 1 220px;display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.way:has(input:checked){border-color:var(--pick)}
+.way:has(input:focus-visible){outline:3px solid #3f6fd8;outline-offset:2px}
+.way input{accent-color:var(--pick);width:18px;height:18px;flex:none}
+.way b{display:block}.way span span{color:var(--soft);font-size:14px;display:block}
+.shape{margin-left:auto;border:2px solid var(--ink);border-top-width:11px;border-radius:2px;flex:none}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 14px}
+#q{flex:1 1 200px;min-width:0;height:42px;border:1px solid #a7a2b3;border-radius:8px;padding:0 12px;background:var(--card)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button,.plain{height:42px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plain:hover,.chips button:not([aria-pressed=true]):hover{border-color:var(--ink)}
+.plain:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+#grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+#grid li{background:var(--card);border:2px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+#grid li.on{border-color:var(--pick)}
+#grid li:not(.on):hover{border-color:#8d8799}
+.pick{border:0;background:none;text-align:left;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;flex:1}
+.pick:focus-visible{outline-offset:-4px}
+.tab{display:block;aspect-ratio:2.5/.75;overflow:hidden}
+.tab img{width:100%;display:block}
+.nm{display:block;padding:8px 12px 0;font-weight:600;line-height:1.25}
+.mt{display:block;padding:0 12px 10px;font-size:14px;color:var(--soft)}
+.qty{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:5px 6px 5px 12px;font-size:14px}
+.qty div{display:flex;align-items:center;gap:4px}
+.qty button{width:34px;height:34px;border:1px solid var(--line);border-radius:7px;background:var(--card);font-size:18px;line-height:1}
+.qty button:hover{border-color:var(--ink)}
+.qty output{min-width:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+#none{padding:32px 0;color:var(--soft)}
+aside{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 32px)}
+#sum{color:var(--soft);font-size:15px}
+#sheets{overflow:auto;display:flex;flex-direction:column;gap:14px;background:#dcdae2;border-radius:8px;padding:14px;min-height:120px}
+.sheet{position:relative;background:#fff;aspect-ratio:8.5/11;width:100%;flex:none;box-shadow:0 1px 4px rgba(23,19,31,.25)}
+.slot{position:absolute;border:0;padding:0;background:#fff}
+.slot img{width:100%;height:100%;display:block}
+.slot.empty{border:1px dashed #b4b0bf}
+button.slot:hover::after,button.slot:focus-visible::after{content:"Remove";position:absolute;inset:0;display:grid;place-items:center;background:rgba(23,19,31,.72);color:#fff;font-weight:600;font-size:14px}
+button.slot:focus-visible{z-index:1}
+#go{height:50px;border:0;border-radius:9px;background:var(--go);color:#fff;font-weight:700;font-size:17px;flex:none}
+#go:hover{background:var(--go2)}#go:disabled{background:#8b8794;cursor:default}
+.tip{font-size:14px;color:var(--soft)}
+#msg{font-size:14px;font-weight:600}#msg:empty{display:none}#msg.bad{color:#b3202c}
+footer{max-width:1320px;margin:0 auto;padding:4px 24px 32px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:16px}aside{position:static;max-height:none}#sheets{overflow:visible}header{padding:16px}footer{padding:4px 16px 100px}
+#jump{position:fixed;left:16px;right:16px;bottom:14px;height:50px;border:0;border-radius:9px;background:var(--ink);color:#fff;font-weight:700;box-shadow:0 3px 12px rgba(23,19,31,.35);z-index:5}}
+@media(min-width:901px){#jump{display:none}}
+@media(max-width:480px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chips button{padding:0 11px}.qty span{display:none}.qty{justify-content:center;padding:5px}}
+</style>
+</head>
+<body>
+<header><div><h1 id="title">Set Divider Builder</h1><p>Pick the sets you need and download one PDF with only those dividers.</p></div></header>
+<main>
+<section aria-label="Choose dividers">
+<div id="gamebox" hidden><h2 id="gameh">Which game?</h2><div class="chips" id="games" role="group" aria-labelledby="gameh" style="margin:8px 0 22px"></div></div>
+<fieldset><legend>How do your cards sit in the box?</legend>
+<label class="way"><input type="radio" name="way" value="up" checked><span><b>Upright</b><span>Portrait dividers, 2.5" × 4.25"</span></span><i class="shape" style="width:30px;height:51px"></i></label>
+<label class="way"><input type="radio" name="way" value="side"><span><b>On their sides</b><span>Landscape dividers, 3.5" × 3.25"</span></span><i class="shape" style="width:46px;height:43px"></i></label>
+</fieldset>
+<h2 id="pickh">Pick your sets</h2>
+<div class="tools"><input id="q" type="search" placeholder="Search by name or code" aria-label="Search sets by name or code"><div class="chips" id="chips" role="group" aria-label="Series"></div><button class="plain" id="all" type="button">Add all shown</button></div>
+<ul id="grid" aria-labelledby="pickh"></ul>
+<p id="load" style="padding:32px 0;color:var(--soft)">Loading sets…</p>
+<p id="none" hidden>No sets match that search.</p>
+</section>
+<aside id="side" aria-label="Your sheets">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h2>Your sheets</h2><p id="sum" aria-live="polite"></p></div><button class="plain" id="clear" type="button">Clear</button></div>
+<div id="sheets"></div>
+<button id="go" type="button">Download PDF</button>
+<p id="msg" role="status"></p>
+<p class="tip">Print at <b>100%</b> or <b>Actual size</b> on letter paper, not "Fit to page." Dividers touch, so neighbors share one cut.</p>
+</aside>
+</main>
+<button id="jump" type="button"></button>
+<footer id="foot"></footer>
+<script>
+let GAMES=[],GAME,SETS=[];
+const img=(s,w)=>`games/${GAME.id}/img/${s.id}-${w}.webp`;
+// sizes in inches; matches the printed sheets
+const L={up:{w:2.5,h:4.25,cols:3,rows:2,x:.5,y:.9,page:0,file:'Portrait'},side:{w:3.5,h:3.25,cols:2,rows:3,x:.75,y:.5,page:1,file:'Landscape'}};
+const PER=6,$=s=>document.getElementById(s);
+let way='up',series='All',n={};
+const save=()=>{try{localStorage.setItem('dividers-'+GAME.id,JSON.stringify({way,n}))}catch(e){}};
+const picked=()=>SETS.flatMap((s,i)=>Array(n[s.id]||0).fill(i));
+const pl=(c,w)=>c+' '+w+(c===1?'':'s');
+const shown=()=>{const q=$('q').value.trim().toLowerCase();return SETS.filter(s=>(series==='All'||s.series===series)&&(s.name+' '+s.code).toLowerCase().includes(q))};
+function el(t,a={},...k){const e=document.createElement(t);for(const x in a)x in e&&x!=='style'?e[x]=a[x]:e.setAttribute(x,a[x]);e.append(...k);return e}
+let items={};
+function build(){items={};$('grid').replaceChildren();SETS.forEach((s,i)=>{
+  const pic=el('img',{alt:'',loading:'lazy'}),pick=el('button',{type:'button',className:'pick'},el('span',{className:'tab'},pic),el('span',{className:'nm'},s.name),el('span',{className:'mt'},`${s.code} · ${s.year} · ${s.total} cards`));
+  const out=el('output',{}),less=el('button',{type:'button','aria-label':'One fewer '+s.name},'−'),more=el('button',{type:'button','aria-label':'One more '+s.name},'+');
+  const qty=el('div',{className:'qty'},el('span',{},'Copies'),el('div',{},less,out,more)),li=el('li',{},pick,qty);
+  pick.onclick=()=>set(s.id,n[s.id]?0:1);less.onclick=()=>{set(s.id,n[s.id]-1);if(!n[s.id])pick.focus()};more.onclick=()=>set(s.id,Math.min(99,n[s.id]+1));
+  items[s.id]={li,pic,pick,qty,out};$('grid').append(li)});
+  $('chips').replaceChildren();['All',...new Set(SETS.map(s=>s.series))].forEach(x=>{const b=el('button',{type:'button'},x);b.onclick=()=>{series=x;filter()};$('chips').append(b)})}
+function set(id,c){if(c>0)n[id]=c;else delete n[id];draw()}
+function filter(){const v=new Set(shown().map(s=>s.id));for(const s of SETS)items[s.id].li.hidden=!v.has(s.id);for(const b of $('chips').children)b.setAttribute('aria-pressed',b.textContent===series);$('none').hidden=v.size>0;$('all').disabled=!shown().some(s=>!n[s.id])}
+function draw(){
+  save();const g=L[way],p=picked(),pages=Math.ceil(p.length/PER),left=pages*PER-p.length;
+  for(const s of SETS){const t=items[s.id],on=!!n[s.id];t.li.classList.toggle('on',on);t.pick.setAttribute('aria-pressed',on);t.qty.hidden=!on;t.out.textContent=n[s.id]||'';const u=img(s,way);if(t.pic.getAttribute('src')!==u)t.pic.src=u;t.pic.parentNode.style.aspectRatio=g.w+'/.75'}
+  $('sum').textContent=p.length?`${pl(p.length,'divider')} on ${pl(pages,'sheet')}`+(left?`, room for ${left} more`:''):'Nothing picked yet';
+  const box=$('sheets'),keep=box.scrollTop,frag=[];
+  for(let k=0;k<Math.max(1,pages);k++){const sh=el('div',{className:'sheet'});
+    for(let j=0;j<PER;j++){const i=p[k*PER+j],pos=`left:${(g.x+j%g.cols*g.w)/8.5*100}%;top:${(g.y+(j/g.cols|0)*g.h)/11*100}%;width:${g.w/8.5*100}%;height:${g.h/11*100}%`;
+      if(i===undefined)sh.append(el('div',{className:'slot empty',style:pos}));
+      else{const s=SETS[i],b=el('button',{type:'button',className:'slot',style:pos,'aria-label':'Remove one '+s.name},el('img',{src:img(s,way),alt:''}));b.onclick=()=>{set(s.id,n[s.id]-1);$('clear').focus({preventScroll:true})};sh.append(b)}}
+    frag.push(sh)}
+  box.replaceChildren(...frag);box.scrollTop=keep;
+  $('go').disabled=$('clear').disabled=!p.length;$('jump').textContent=p.length?`Review ${pl(p.length,'divider')} and download`:'Nothing picked yet';$('jump').disabled=!p.length;
+  document.querySelector(`input[name=way][value=${way}]`).checked=true;$('msg').textContent='';filter()}
+let lib;
+const pdfLib=()=>lib=lib||new Promise((ok,no)=>{const s=el('script',{src:'lib/pdf-lib.min.js'});s.onload=ok;s.onerror=()=>{lib=null;s.remove();no(Error('pdf-lib did not load'))};document.head.append(s)});
+const get=async(u,as)=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);return r[as]()};
+async function buildPdf(){
+  const g=L[way],p=picked(),pages=Math.ceil(p.length/PER),game=GAME,sets=SETS,uniq=[...new Set(p)];
+  const [files]=await Promise.all([Promise.all(uniq.map(i=>get(`games/${game.id}/pdf/${sets[i].id}.pdf`,'arrayBuffer'))),pdfLib()]);
+  const {PDFDocument,StandardFonts,rgb}=PDFLib;
+  const doc=await PDFDocument.create(),font=await doc.embedFont(StandardFonts.Helvetica);
+  const emb=[];for(const f of files)emb.push((await doc.embedPdf(f,[g.page]))[0]);
+  const at=new Map(uniq.map((i,k)=>[i,emb[k]]));
+  doc.setTitle(`${game.name} Set Dividers - ${g.file}`);
+  for(let k=0;k<pages;k++){const pg=doc.addPage([612,792]);
+    p.slice(k*PER,k*PER+PER).forEach((i,j)=>pg.drawPage(at.get(i),{x:(g.x+j%g.cols*g.w)*72,y:792-(g.y+((j/g.cols|0)+1)*g.h)*72,width:g.w*72,height:g.h*72}));
+    const gray=rgb(.33,.33,.33);
+    pg.drawText(`Sheet ${k+1} of ${pages} · Print at 100% / Actual size · Cut on the gray lines · Unofficial fan project, not affiliated with ${game.owner}`,{x:36,y:38,size:6.3,font,color:gray});
+    pg.drawLine({start:{x:504,y:46},end:{x:576,y:46},thickness:1.5,color:rgb(.2,.2,.2)});
+    pg.drawText('This bar = 1 inch',{x:540-font.widthOfTextAtSize('This bar = 1 inch',6)/2,y:38,size:6,font,color:gray})}
+  return doc.save()}
+$('go').onclick=async()=>{const b=$('go'),m=$('msg');b.disabled=true;b.textContent='Making your PDF…';m.className='';m.textContent='';
+  try{await new Promise(r=>setTimeout(r,30));const name=`${GAME.file} Dividers - ${L[way].file}.pdf`,u=URL.createObjectURL(new Blob([await buildPdf()],{type:'application/pdf'})),a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);m.textContent=`Downloaded "${name}"`}
+  catch(e){console.error(e);m.className='bad';m.textContent="The PDF couldn't be made. Check your connection and try again. Your picks are saved."}
+  b.textContent='Download PDF';b.disabled=!picked().length};
+$('q').oninput=filter;
+$('all').onclick=()=>{for(const s of shown())n[s.id]=n[s.id]||1;draw()};
+$('clear').onclick=()=>{n={};draw();$('q').focus({preventScroll:true})};
+$('jump').onclick=()=>$('side').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+document.querySelectorAll('input[name=way]').forEach(r=>r.onchange=()=>{way=r.value;draw()});
+async function open(id){
+  GAME=GAMES.find(g=>g.id===id)||GAMES[0];const want=GAME;$('load').hidden=false;$('load').textContent='Loading sets…';
+  const s=await get(`games/${GAME.id}/sets.json`,'json');if(want!==GAME)return;
+  SETS=s;n={};series='All';$('q').value='';
+  try{const v=JSON.parse(localStorage.getItem('dividers-'+GAME.id));if(v){way=L[v.way]?v.way:way;for(const x of SETS)if(v.n[x.id]>0)n[x.id]=Math.min(99,v.n[x.id]|0)}}catch(e){}
+  document.title=$('title').textContent=GAME.name+' Set Divider Builder';
+  $('foot').textContent=`Unofficial fan project, not affiliated with ${GAME.owner}. Card data from ${GAME.data}.`;
+  for(const b of $('games').children)b.setAttribute('aria-pressed',b.dataset.id===GAME.id);
+  $('load').hidden=true;build();draw()}
+const fail=e=>{console.error(e);$('load').hidden=false;$('load').textContent="The sets didn't load. Check your connection and reload the page."};
+$('go').disabled=$('clear').disabled=$('all').disabled=$('jump').disabled=true;
+get('games.json','json').then(g=>{GAMES=g;$('gamebox').hidden=g.length<2;
+  for(const x of g){const b=el('button',{type:'button'},x.name);b.dataset.id=x.id;b.onclick=()=>{history.replaceState(null,'','?game='+x.id);open(x.id).catch(fail)};$('games').append(b)}
+  return open(new URLSearchParams(location.search).get('game'))}).catch(fail);
+</script>
+</body>
+</html>
