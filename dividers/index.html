@@ -16,6 +16,7 @@ button{cursor:pointer}
 header{background:var(--card);border-bottom:8px solid var(--ink);padding:20px 24px 18px}
 header>div,main{max-width:1320px;margin:0 auto}
 h1{font-size:26px;line-height:1.2;font-weight:800}
+.back{display:inline-block;font-size:14px;color:var(--soft);margin-bottom:4px}
 header p{color:var(--soft);margin-top:2px}
 main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;padding:24px;align-items:start}
 h2{font-size:17px;font-weight:700}
@@ -71,7 +72,7 @@ footer{max-width:1320px;margin:0 auto;padding:4px 24px 32px;font-size:14px;color
 </style>
 </head>
 <body>
-<header><div><h1 id="title">Set Divider Builder</h1><p>Pick the sets you need and download one PDF with only those dividers.</p></div></header>
+<header><div><a class="back" href="../">All games</a><h1 id="title">Set Divider Builder</h1><p>Pick the sets you need and download one PDF with only those dividers.</p></div></header>
 <main>
 <section aria-label="Choose dividers">
 <div id="gamebox" hidden><h2 id="gameh">Which game?</h2><div class="chips" id="games" role="group" aria-labelledby="gameh" style="margin:8px 0 22px"></div></div>
