@@ -93,7 +93,7 @@ def render(d,rows,ids,out):
     dom=run('a','--dump-dom').stdout.decode('utf8'); chk=re.search(r'<pre id="chk"[^>]*>(.*?)</pre>',dom,re.S)[1].split('\n'); assert len(chk)==2*len(ids); bad=[c for c in chk if c.startswith('BAD')]; assert not bad,bad
     small=[c for c in chk if not ' 7.5pt' in c]; print('shrunk to fit:',small) if small else None
     run('b','--no-pdf-header-footer','--print-to-pdf='+tmp+'/d.pdf')
-    raw=open(tmp+'/d.pdf','rb').read(); assert b'SegoeUI' in raw and (d['category']!=68 or b'Oswald' in raw),'a font is missing'
+    raw=open(tmp+'/d.pdf','rb').read(); assert b'SegoeUI' in raw and ('class="nm"' not in body or d['category']!=68 or b'Oswald' in raw),'a font is missing'   # finished art tops have no lettering of their own
     open(tmp+'/split.js','w').write(SPLIT); subprocess.run(['node',tmp+'/split.js',ROOT+'/dividers/lib/pdf-lib.min.js',tmp+'/d.pdf',out,*ids],check=True)
     for s in ids:
         p=pdfium.PdfDocument(f'{out}/pdf/{s}.pdf'); assert len(p)==2
