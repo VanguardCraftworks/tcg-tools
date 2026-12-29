@@ -125,7 +125,9 @@ header .back:hover{text-decoration:underline;text-underline-offset:4px}
 <footer id="foot"></footer>
 <script>
 let GAMES=[],GAME,SETS=[];
-const img=(s,w)=>`games/${GAME.id}/img/${s.id}-${w}.webp`;
+// Every publish gives sets.json a new date. Adding it to picture and PDF links makes browsers fetch the new ones instead of showing saved copies.
+const VER={},ver=g=>VER[g.id]?'?v='+VER[g.id]:'';
+const img=(s,w)=>`games/${GAME.id}/img/${s.id}-${w}.webp${ver(GAME)}`;
 // sizes in inches; matches the printed sheets
 const L={up:{w:2.5,h:4.25,cols:3,rows:2,x:.5,y:.9,page:0,file:'Portrait'},side:{w:3.5,h:3.25,cols:2,rows:3,x:.75,y:.5,page:1,file:'Landscape'}};
 const PER=6,$=s=>document.getElementById(s);
@@ -175,10 +177,10 @@ $('dall').onclick=()=>{const f=$('dall').full;for(const s of groups[open_].m.sli
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 let lib;
 const pdfLib=()=>lib=lib||new Promise((ok,no)=>{const s=el('script',{src:'lib/pdf-lib.min.js'});s.onload=ok;s.onerror=()=>{lib=null;s.remove();no(Error('pdf-lib did not load'))};document.head.append(s)});
-const get=async(u,as)=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);return r[as]()};
+const get=async(u,as,id)=>{const r=await fetch(u,id?{cache:'no-cache'}:{});if(!r.ok)throw Error(u+' '+r.status);if(id)VER[id]=Date.parse(r.headers.get('last-modified'))||'';return r[as]()};
 async function buildPdf(){
   const g=L[way],p=picked(),pages=Math.ceil(p.length/PER),game=GAME,sets=SETS,uniq=[...new Set(p)];
-  const [files]=await Promise.all([Promise.all(uniq.map(i=>get(`games/${game.id}/pdf/${sets[i].id}.pdf`,'arrayBuffer'))),pdfLib()]);
+  const [files]=await Promise.all([Promise.all(uniq.map(i=>get(`games/${game.id}/pdf/${sets[i].id}.pdf${ver(game)}`,'arrayBuffer'))),pdfLib()]);
   const {PDFDocument,StandardFonts,rgb}=PDFLib;
   const doc=await PDFDocument.create(),font=await doc.embedFont(StandardFonts.Helvetica);
   const emb=[];for(const f of files)emb.push((await doc.embedPdf(f,[g.page]))[0]);
@@ -202,7 +204,7 @@ $('jump').onclick=()=>$('side').scrollIntoView({behavior:matchMedia('(prefers-re
 document.querySelectorAll('input[name=way]').forEach(r=>r.onchange=()=>{way=r.value;draw()});
 async function open(id){
   GAME=GAMES.find(g=>g.id===id)||GAMES[0];const want=GAME;$('load').hidden=false;$('load').textContent='Loading sets…';
-  const s=await get(`games/${GAME.id}/sets.json`,'json');if(want!==GAME)return;
+  const s=await get(`games/${GAME.id}/sets.json`,'json',GAME.id);if(want!==GAME)return;
   SETS=s;n={};series='All';$('q').value='';
   try{const v=JSON.parse(localStorage.getItem('dividers-'+GAME.id));if(v){way=L[v.way]?v.way:way;for(const x of SETS)if(v.n[x.id]>0)n[x.id]=Math.min(99,v.n[x.id]|0)}}catch(e){}
   document.title=$('title').textContent=GAME.name+' Set Divider Builder';
