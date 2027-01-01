@@ -40,6 +40,14 @@
   "total": 426
  },
  {
+  "id": "eoe",
+  "name": "Edge of Eternities",
+  "code": "EOE",
+  "series": "Main sets",
+  "year": "2025",
+  "total": 399
+ },
+ {
   "id": "spm",
   "name": "Marvel's Spider-Man",
   "code": "SPM",
