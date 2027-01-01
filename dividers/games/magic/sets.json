@@ -40,6 +40,14 @@
   "total": 426
  },
  {
+  "id": "ecl",
+  "name": "Lorwyn Eclipsed",
+  "code": "ECL",
+  "series": "Main sets",
+  "year": "2026",
+  "total": 408
+ },
+ {
   "id": "tmt",
   "name": "Teenage Mutant Ninja Turtles",
   "code": "TMT",
