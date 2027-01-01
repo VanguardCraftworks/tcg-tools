@@ -40,6 +40,14 @@
   "total": 426
  },
  {
+  "id": "fra",
+  "name": "Reality Fracture",
+  "code": "FRA",
+  "series": "Main sets",
+  "year": "2026",
+  "total": 461
+ },
+ {
   "id": "trk",
   "name": "Star Trek",
   "code": "TRK",
