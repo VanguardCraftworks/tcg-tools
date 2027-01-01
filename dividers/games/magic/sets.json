@@ -40,6 +40,14 @@
   "total": 426
  },
  {
+  "id": "hob",
+  "name": "The Hobbit",
+  "code": "HOB",
+  "series": "Universes Beyond",
+  "year": "2026",
+  "total": 321
+ },
+ {
   "id": "fra",
   "name": "Reality Fracture",
   "code": "FRA",
