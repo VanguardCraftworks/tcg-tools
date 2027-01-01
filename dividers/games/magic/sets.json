@@ -40,6 +40,14 @@
   "total": 426
  },
  {
+  "id": "tmt",
+  "name": "Teenage Mutant Ninja Turtles",
+  "code": "TMT",
+  "series": "Universes Beyond",
+  "year": "2026",
+  "total": 320
+ },
+ {
   "id": "sos",
   "name": "Secrets of Strixhaven",
   "code": "SOS",
