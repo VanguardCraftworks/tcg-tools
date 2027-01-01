@@ -24,6 +24,14 @@
   "total": 436
  },
  {
+  "id": "ltr",
+  "name": "The Lord of the Rings: Tales of Middle-earth",
+  "code": "LTR",
+  "series": "Universes Beyond",
+  "year": "2023",
+  "total": 833
+ },
+ {
   "id": "mkm",
   "name": "Murders at Karlov Manor",
   "code": "MKM",
