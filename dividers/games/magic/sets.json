@@ -40,6 +40,14 @@
   "total": 426
  },
  {
+  "id": "spm",
+  "name": "Marvel's Spider-Man",
+  "code": "SPM",
+  "series": "Universes Beyond",
+  "year": "2025",
+  "total": 286
+ },
+ {
   "id": "tla",
   "name": "Avatar: The Last Airbender",
   "code": "TLA",
