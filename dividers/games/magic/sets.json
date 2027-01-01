@@ -40,6 +40,14 @@
   "total": 426
  },
  {
+  "id": "fin",
+  "name": "Final Fantasy",
+  "code": "FIN",
+  "series": "Universes Beyond",
+  "year": "2025",
+  "total": 585
+ },
+ {
   "id": "eoe",
   "name": "Edge of Eternities",
   "code": "EOE",
