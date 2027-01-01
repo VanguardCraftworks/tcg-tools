@@ -48,6 +48,14 @@
   "total": 374
  },
  {
+  "id": "mh3",
+  "name": "Modern Horizons 3",
+  "code": "MH3",
+  "series": "Main sets",
+  "year": "2024",
+  "total": 521
+ },
+ {
   "id": "blb",
   "name": "Bloomburrow",
   "code": "BLB",
