@@ -1,5 +1,14 @@
 [
  {
+  "id": "own",
+  "name": "Write your own",
+  "code": "",
+  "series": "Any set",
+  "year": "",
+  "total": 0,
+  "note": "For any set not listed here"
+ },
+ {
   "id": "neo",
   "name": "Kamigawa: Neon Dynasty",
   "code": "NEO",

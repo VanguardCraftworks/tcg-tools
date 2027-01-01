@@ -158,7 +158,7 @@ let way='up',series='All',n={};
 const save=()=>{try{localStorage.setItem('dividers-'+GAME.id,JSON.stringify({way,n}))}catch(e){}};
 const picked=()=>SETS.flatMap((s,i)=>Array(n[s.id]||0).fill(i));
 const pl=(c,w)=>c+' '+w+(c===1?'':'s');
-const hit=(s,q)=>(s.name+' '+s.code+' '+(s.group?s.group+' '+s.note:'')).toLowerCase().includes(q.trim().toLowerCase());
+const hit=(s,q)=>(s.name+' '+s.code+' '+(s.group||'')+' '+(s.note||'')).toLowerCase().includes(q.trim().toLowerCase());
 const shown=()=>SETS.filter(s=>(series==='All'||s.series===series)&&hit(s,$('q').value));
 const solo=()=>shown().filter(s=>!s.group);
 function el(t,a={},...k){const e=document.createElement(t);for(const x in a)x in e&&x!=='style'?e[x]=a[x]:e.setAttribute(x,a[x]);e.append(...k);return e}
@@ -166,7 +166,7 @@ let items={},groups={};
 function build(){items={};groups={};$('grid').replaceChildren();SETS.forEach((s,i)=>{
   if(s.group){if(!groups[s.group]){const m=SETS.filter(x=>x.group===s.group),pic=el('img',{alt:'',loading:'lazy'}),mt=el('span',{className:'mt'}),pick=el('button',{type:'button',className:'pick','aria-haspopup':'dialog'},el('span',{className:'tab'},pic),el('span',{className:'nm'},s.group),mt),li=el('li',{},pick);
     pick.onclick=()=>choose(s.group);groups[s.group]={m,li,pic,mt};$('grid').append(li)}return}
-  const pic=el('img',{alt:'',loading:'lazy'}),pick=el('button',{type:'button',className:'pick','aria-expanded':'false'},el('span',{className:'tab'},pic),el('span',{className:'nm'},s.name),el('span',{className:'mt'},`${s.code} · ${s.year} · ${s.total} cards`));
+  const pic=el('img',{alt:'',loading:'lazy'}),pick=el('button',{type:'button',className:'pick','aria-expanded':'false'},el('span',{className:'tab'},pic),el('span',{className:'nm'},s.name),el('span',{className:'mt'},[s.code,s.year,s.total&&s.total+' cards'].filter(Boolean).join(' · ')||s.note));
   const out=el('output',{}),less=el('button',{type:'button','aria-label':'One fewer '+s.name},'−'),more=el('button',{type:'button','aria-label':'One more '+s.name},'+');
   const qty=el('div',{className:'qty'},el('span',{},'Copies'),el('div',{},less,out,more)),li=el('li',{},pick,qty);
   pick.onclick=()=>toggle(s,$('grid'),li);less.onclick=()=>{set(s.id,n[s.id]-1);if(!n[s.id])pick.focus()};more.onclick=()=>set(s.id,Math.min(99,n[s.id]+1));
