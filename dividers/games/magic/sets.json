@@ -40,6 +40,14 @@
   "total": 426
  },
  {
+  "id": "tla",
+  "name": "Avatar: The Last Airbender",
+  "code": "TLA",
+  "series": "Universes Beyond",
+  "year": "2025",
+  "total": 394
+ },
+ {
   "id": "ecl",
   "name": "Lorwyn Eclipsed",
   "code": "ECL",
