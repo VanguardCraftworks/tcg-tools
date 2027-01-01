@@ -40,6 +40,14 @@
   "total": 426
  },
  {
+  "id": "msh",
+  "name": "Marvel Super Heroes",
+  "code": "MSH",
+  "series": "Universes Beyond",
+  "year": "2026",
+  "total": 453
+ },
+ {
   "id": "hob",
   "name": "The Hobbit",
   "code": "HOB",
