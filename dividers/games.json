@@ -1,4 +1,5 @@
 [
  {"id": "pokemon", "name": "Pokémon", "file": "Pokemon", "owner": "Nintendo or The Pokémon Company", "data": "TCGdex"},
+ {"id": "magic", "name": "Magic", "file": "Magic", "owner": "Wizards of the Coast", "data": "Scryfall", "more": "More Magic sets are on the way."},
  {"id": "onepiece", "name": "One Piece", "file": "One Piece", "owner": "Bandai", "data": "Bandai's official card list and OPTCG API"}
 ]

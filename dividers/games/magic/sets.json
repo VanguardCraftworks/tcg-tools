@@ -1,0 +1,50 @@
+[
+ {
+  "id": "neo",
+  "name": "Kamigawa: Neon Dynasty",
+  "code": "NEO",
+  "series": "Main sets",
+  "year": "2022",
+  "total": 514
+ },
+ {
+  "id": "snc",
+  "name": "Streets of New Capenna",
+  "code": "SNC",
+  "series": "Main sets",
+  "year": "2022",
+  "total": 469
+ },
+ {
+  "id": "dmu",
+  "name": "Dominaria United",
+  "code": "DMU",
+  "series": "Main sets",
+  "year": "2022",
+  "total": 436
+ },
+ {
+  "id": "blb",
+  "name": "Bloomburrow",
+  "code": "BLB",
+  "series": "Main sets",
+  "year": "2024",
+  "total": 397
+ },
+ {
+  "id": "tdm",
+  "name": "Tarkir: Dragonstorm",
+  "code": "TDM",
+  "series": "Main sets",
+  "year": "2025",
+  "total": 426
+ },
+ {
+  "id": "trk",
+  "name": "Star Trek",
+  "code": "TRK",
+  "series": "Universes Beyond",
+  "year": "2026",
+  "total": 585
+ }
+]
